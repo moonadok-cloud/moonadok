@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOONADOK.COM — Document Specialist | Spesialis Pembuatan Dokumen</title>
+    <meta name="description" content="Moonadok hadir sebagai solusi untuk membantu kebutuhan administrasi dan pembuatan berbagai jenis dokumen. Your Document, Our Priority.">
+    
+    <!-- Google Fonts: Nunito (membulat tegas seperti logo referensi) & Plus Jakarta Sans (modern corporate) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        brand: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        moona: {
+                            navy: '#0F2942',
+                            deep: '#123B63',
+                            sky: '#38A3F1',
+                            light: '#D9EEFF',
+                            pale: '#EBF5FF',
+                            card: '#E3ECF3',
+                            surface: '#F4F8FC',
+                            gold: '#D6B88D',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(15, 41, 66, 0.06)',
+                        'card': '0 12px 32px -4px rgba(18, 59, 99, 0.08)',
+                        'glow': '0 10px 25px -3px rgba(56, 163, 241, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi gaya dasar & animasi transisi halaman */
+        body {
+            background-color: #F6FAFE;
+            color: #0F2942;
+            overflow-x: hidden;
+        }
+
+        /* Animasi transisi antar halaman */
+        .page-view {
+            animation: pageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animasi mengambang halus untuk ornamen dokumen & sparkle */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+
+        @keyframes pulseSparkle {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.18); opacity: 1; }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: floatSlow 6s ease-in-out 1.5s infinite;
+        }
+
+        .animate-sparkle {
+            animation: pulseSparkle 3s ease-in-out infinite;
+        }
+
+        /* Garis leader-line persis seperti desain Pricelist referensi 2 */
+        .price-leader {
+            flex: 1;
+            height: 1.5px;
+            background-color: rgba(15, 41, 66, 0.25);
+            margin: 0 10px;
+            align-self: center;
+        }
+
+        /* Custom scrollbar lembut */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EBF5FF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #90CDF4;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38A3F1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-moona-navy flex flex-col min-h-screen">
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-sky-100/80 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo Mini di Navbar -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none text-left" aria-label="Kembali ke Beranda Moonadok">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-100 to-blue-50 flex items-center justify-center border border-sky-200/70 group-hover:scale-105 transition-transform">
+                    <!-- Mini Moonadok Crescent + Doc Icon -->
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="navMoonGrad" x1="8" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7DD3FC"/>
+                                <stop offset="100%" stop-color="#0284C7"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M36 8C20.536 8 8 20.536 8 36C8 51.464 20.536 64 36 64C43.5 64 50.3 61.05 55.3 56.25C49.5 58.6 42.8 59.1 36.3 57.1C23.5 53.2 16.3 39.6 20.2 26.8C22.8 18.2 29.7 12.1 38 10.2C37.3 9.4 36.7 8.7 36 8Z" fill="url(#navMoonGrad)"/>
+                        <rect x="27" y="18" width="22" height="28" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+                        <path d="M32 26L34.5 28.5L39 23.5" stroke="#38A3F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="41" y1="26" x2="45" y2="26" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M32 34L34.5 36.5L39 31.5" stroke="#38A3F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="41" y1="34" x2="45" y2="34" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-brand font-black text-xl sm:text-2xl tracking-tight text-moona-navy block leading-none">moonadok</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] text-sky-600 uppercase block mt-0.5">Document Specialist</span>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                <button onclick="navigateTo('home')" id="nav-home" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-sky-50 text-moona-navy">
+                    Home
+                </button>
+                <button onclick="navigateTo('pricelist')" id="nav-pricelist" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-moona-navy hover:bg-sky-50/70 transition-all duration-200">
+                    Pricelist
+                </button>
+                <a href="https://drive.google.com/drive/folders/1b3T5Jf1JtylwHBL7bJA46s2UdXyfHANN" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-moona-navy hover:bg-sky-50/70 transition-all duration-200 inline-flex items-center gap-1.5">
+                    Testimony & Portofolio
+                    <svg class="w-3.5 h-3.5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+                <a href="https://wa.me/6283890492864?text=Halo%20Admin%20Moonadok,%20saya%20ingin%20konsultasi%20pembuatan%20dokumen." target="_blank" rel="noopener noreferrer" class="ml-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-moona-navy to-moona-deep hover:from-sky-600 hover:to-blue-700 shadow-sm hover:shadow-glow transition-all duration-300 inline-flex items-center gap-2">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    Contact Order
+                </a>
+            </nav>
+
+            <!-- Mobile Quick Action & Menu Toggle -->
+            <div class="flex items-center gap-2 md:hidden">
+                <button onclick="navigateTo('pricelist')" id="mobile-pill-pricelist" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-100 text-moona-navy active:scale-95 transition">
+                    Pricelist
+                </button>
+                <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="p-2.5 rounded-xl bg-slate-100/80 text-moona-navy hover:bg-sky-100 transition focus:outline-none" aria-label="Buka Menu Navigasi">
+                    <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sky-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-moona-navy hover:bg-sky-50 flex items-center justify-between">
+                <span>Home</span>
+                <span class="text-xs text-sky-500">Beranda</span>
+            </button>
+            <button onclick="navigateTo('pricelist'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-moona-navy hover:bg-sky-50 flex items-center justify-between">
+                <span>Pricelist 2026</span>
+                <span class="text-xs bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full">Daftar Harga</span>
+            </button>
+            <a href="https://drive.google.com/drive/folders/1b3T5Jf1JtylwHBL7bJA46s2UdXyfHANN" target="_blank" rel="noopener noreferrer" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-moona-navy hover:bg-sky-50 flex items-center justify-between">
+                <span>Testimony & Portofolio</span>
+                <span class="text-xs text-slate-400">Google Drive ↗</span>
+            </a>
+            <a href="https://wa.me/6283890492864?text=Halo%20Admin%20Moonadok,%20saya%20ingin%20konsultasi%20pembuatan%20dokumen." target="_blank" rel="noopener noreferrer" class="w-full mt-2 px-4 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-moona-navy to-moona-deep flex items-center justify-center gap-2 shadow-md">
+                <span>Order via WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-grow">
+
+        <!-- ============================================================ -->
+        <!-- VIEW 1: HALAMAN UTAMA (HOME)                                 -->
+        <!-- ============================================================ -->
+        <section id="view-home" class="page-view">
+            
+            <!-- 1. HEADER / HERO SECTION (Mengacu pada Gambar Referensi 1) -->
+            <div class="relative overflow-hidden bg-gradient-to-b from-[#E3F2FF] via-[#F2F9FF] to-[#FFFFFF] border-b border-sky-100/80">
+                
+                <!-- Dekorasi Gelombang Abstrak Sudut Kiri Atas (Abstract Waves) -->
+                <svg class="absolute top-0 left-0 w-64 sm:w-96 lg:w-[500px] h-auto pointer-events-none select-none opacity-90" viewBox="0 0 500 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="waveTopLeft1" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#60B8F6" stop-opacity="0.55"/>
+                            <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.1"/>
+                        </linearGradient>
+                        <linearGradient id="waveTopLeft2" x1="0" y1="0" x2="320" y2="150" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38A3F1" stop-opacity="0.4"/>
+                            <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.05"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0 0H480C390 45 310 140 180 155C85 166 35 215 0 250V0Z" fill="url(#waveTopLeft1)"/>
+                    <path d="M0 0H360C280 65 210 85 115 110C45 128 18 165 0 195V0Z" fill="url(#waveTopLeft2)"/>
+                    <path d="M-20 110C90 135 165 40 285 0" stroke="#7DD3FC" stroke-width="2" stroke-opacity="0.6"/>
+                </svg>
+
+                <!-- Dekorasi Gelombang Abstrak Sudut Kanan Atas -->
+                <svg class="absolute top-0 right-0 w-64 sm:w-96 lg:w-[520px] h-auto pointer-events-none select-none opacity-90" viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="waveTopRight1" x1="520" y1="0" x2="100" y2="220" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#48A9F5" stop-opacity="0.6"/>
+                            <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.05"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M520 0H40C140 55 210 165 350 185C435 197 485 230 520 260V0Z" fill="url(#waveTopRight1)"/>
+                    <path d="M520 0H190C275 75 345 95 435 125C485 142 505 175 520 200V0Z" fill="#BAE6FD" fill-opacity="0.45"/>
+                </svg>
+
+                <!-- Dekorasi Gelombang Bawah Berlapis -->
+                <svg class="absolute bottom-0 left-0 w-full h-24 sm:h-36 pointer-events-none select-none" preserveAspectRatio="none" viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 95C240 40 420 145 720 115C1020 85 1210 20 1440 75V160H0V95Z" fill="#B9E2FE" fill-opacity="0.45"/>
+                    <path d="M0 120C320 155 560 70 880 105C1160 135 1320 95 1440 110V160H0V120Z" fill="#7CC4FA" fill-opacity="0.28"/>
+                </svg>
+
+                <!-- Ornamen Ilustrasi Kiri Bawah: Kertas Catatan Berlubang dengan Paperclip Biru (Sesuai Referensi 1) -->
+                <div class="hidden sm:block absolute bottom-4 left-4 lg:left-12 w-32 lg:w-44 pointer-events-none select-none animate-float opacity-90">
+                    <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="rotate(-14 90 90)">
+                            <rect x="24" y="34" width="126" height="145" rx="12" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+                            <!-- Lubang binder atas -->
+                            <circle cx="48" cy="54" r="5" fill="#D9EEFF"/>
+                            <circle cx="74" cy="54" r="5" fill="#D9EEFF"/>
+                            <circle cx="100" cy="54" r="5" fill="#D9EEFF"/>
+                            <circle cx="126" cy="54" r="5" fill="#D9EEFF"/>
+                            <!-- Garis teks dokumen -->
+                            <rect x="42" y="78" width="90" height="6" rx="3" fill="#E0F2FE"/>
+                            <rect x="42" y="94" width="76" height="6" rx="3" fill="#E0F2FE"/>
+                            <rect x="42" y="110" width="84" height="6" rx="3" fill="#E0F2FE"/>
+                            <rect x="42" y="126" width="60" height="6" rx="3" fill="#E0F2FE"/>
+                            <!-- Klip Kertas (Paperclip) Biru -->
+                            <path d="M62 18V66C62 73.732 68.268 80 76 80C83.732 80 90 73.732 90 66V26C90 20.4772 85.5228 16 80 16C74.4772 16 70 20.4772 70 26V60C70 63.3137 72.6863 66 76 66C79.3137 66 82 63.3137 82 60V30" stroke="#38A3F1" stroke-width="4.5" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Ornamen Ilustrasi Kanan Bawah: Tumpukan Dokumen & Clipboard Checklist Biru (Sesuai Referensi 1) -->
+                <div class="hidden sm:block absolute bottom-3 right-4 lg:right-12 w-36 lg:w-48 pointer-events-none select-none animate-float-delayed opacity-95">
+                    <svg viewBox="0 0 200 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="rotate(8 100 95)">
+                            <!-- Lembar belakang -->
+                            <rect x="28" y="34" width="118" height="145" rx="14" transform="rotate(-10 28 34)" fill="#BAE6FD" fill-opacity="0.65"/>
+                            <!-- Papan Clipboard Biru -->
+                            <rect x="52" y="24" width="122" height="152" rx="16" fill="#7CC4FA"/>
+                            <!-- Kertas Putih di atas Clipboard -->
+                            <rect x="62" y="36" width="102" height="130" rx="10" fill="#FFFFFF"/>
+                            <!-- Penjepit Logam Atas -->
+                            <rect x="92" y="16" width="42" height="18" rx="6" fill="#38A3F1"/>
+                            <rect x="102" y="21" width="22" height="6" rx="3" fill="#E0F2FE"/>
+                            <!-- 3 Kotak Checklist -->
+                            <rect x="76" y="56" width="16" height="16" rx="4" stroke="#60B8F6" stroke-width="2.5"/>
+                            <path d="M80 64L83 67L89 60" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="100" y="61" width="50" height="6" rx="3" fill="#BAE6FD"/>
+
+                            <rect x="76" y="86" width="16" height="16" rx="4" stroke="#60B8F6" stroke-width="2.5"/>
+                            <path d="M80 94L83 97L89 90" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="100" y="91" width="44" height="6" rx="3" fill="#BAE6FD"/>
+
+                            <rect x="76" y="116" width="16" height="16" rx="4" stroke="#60B8F6" stroke-width="2.5"/>
+                            <path d="M80 124L83 127L89 120" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="100" y="121" width="48" height="6" rx="3" fill="#BAE6FD"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- KONTEN UTAMA HERO DI TENGAH -->
+                <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-24 text-center">
+                    
+                    <!-- Logo Utama Moonadok (Bulan Sabit + 3 Dokumen Checklist + Wordmark "moonadok" + Sparkles) -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 mb-5">
+                        
+                        <!-- Emblem Bulan Sabit & Dokumen Checklist dengan Sparkles -->
+                        <div class="relative w-28 h-28 sm:w-36 sm:h-36 flex-shrink-0">
+                            <svg class="w-full h-full drop-shadow-sm" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="heroMoonGrad" x1="25" y1="20" x2="135" y2="160" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#93D5FF"/>
+                                        <stop offset="50%" stop-color="#48B2F8"/>
+                                        <stop offset="100%" stop-color="#1E96EB"/>
+                                    </linearGradient>
+                                    <linearGradient id="docBackGrad" x1="55" y1="45" x2="115" y2="125" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#7CC4FA"/>
+                                        <stop offset="100%" stop-color="#38A3F1"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Sparkle Kiri Atas -->
+                                <path class="animate-sparkle" d="M22 44C22 52 19 55 11 55C19 55 22 58 22 66C22 58 25 55 33 55C25 55 22 52 22 44Z" fill="#7CC4FA"/>
+                                <path d="M12 72C12 76 10.5 77.5 6.5 77.5C10.5 77.5 12 79 12 83C12 79 13.5 77.5 17.5 77.5C13.5 77.5 12 76 12 72Z" fill="#93D5FF"/>
+
+                                <!-- Bulan Sabit Utama -->
+                                <path d="M104 20C62.026 20 28 54.026 28 96C28 137.974 62.026 172 104 172C124.5 172 143.1 163.85 156.7 150.6C141.2 157.1 123.1 158.6 105.4 153.2C70.6 142.6 51.1 105.7 61.7 70.9C68.8 47.6 87.5 31.1 110 26C108.1 23.9 106.1 21.9 104 20Z" fill="url(#heroMoonGrad)"/>
+
+                                <!-- 3 Tumpukan Dokumen di Dalam Bulan Sabit -->
+                                <rect x="62" y="62" width="46" height="60" rx="7" transform="rotate(-16 62 62)" fill="url(#docBackGrad)"/>
+                                <rect x="72" y="54" width="48" height="64" rx="8" transform="rotate(-7 72 54)" fill="#BAE6FD"/>
+                                <!-- Dokumen Depan Putih dengan Lipatan Pojok -->
+                                <path d="M84 48H120L132 60V108C132 112.418 128.418 116 124 116H84C79.5817 116 76 112.418 76 108V56C76 51.5817 79.5817 48 84 48Z" fill="#FFFFFF" stroke="#38A3F1" stroke-width="3"/>
+                                <path d="M120 48V56C120 58.2091 121.791 60 124 60H132" fill="#BAE6FD"/>
+
+                                <!-- 3 Tanda Centang (Checklist) & Garis pada Dokumen Utama -->
+                                <path d="M85 69L89 73L96 65" stroke="#38A3F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="102" y1="70" x2="122" y2="70" stroke="#93D5FF" stroke-width="3" stroke-linecap="round"/>
+
+                                <path d="M85 84L89 88L96 80" stroke="#38A3F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="102" y1="85" x2="122" y2="85" stroke="#93D5FF" stroke-width="3" stroke-linecap="round"/>
+
+                                <path d="M85 99L89 103L96 95" stroke="#38A3F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="102" y1="100" x2="122" y2="100" stroke="#93D5FF" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Garis Orbit Melingkar -->
+                                <path d="M64 118C94 134 138 130 156 108" stroke="#7CC4FA" stroke-width="4" stroke-linecap="round"/>
+
+                                <!-- Sparkle Kanan Atas Logo -->
+                                <path class="animate-sparkle" d="M144 22C144 33 140 37 129 37C140 37 144 41 144 52C144 41 148 37 159 37C148 37 144 33 144 22Z" fill="#38A3F1"/>
+                                <path d="M162 50C162 55 160 57 155 57C160 57 162 59 162 64C162 59 164 57 169 57C164 57 162 55 162 50Z" fill="#7CC4FA"/>
+                            </svg>
+                        </div>
+
+                        <!-- Wordmark "moonadok" + Subjudul "DOCUMENT SPECIALIST" -->
+                        <div class="flex flex-col items-center md:items-start">
+                            <div class="relative inline-flex items-center">
+                                <h1 class="font-brand font-black text-5xl sm:text-6xl md:text-7xl tracking-tight text-moona-navy flex items-center select-none leading-none">
+                                    <span>mo</span>
+                                    <!-- Huruf 'o' kedua dengan Sparkle Putih di Tengah (persis gambar referensi 1) -->
+                                    <span class="relative inline-flex items-center justify-center mx-[1px]">
+                                        <span>o</span>
+                                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white absolute pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2C12 8.5 9.5 11 3 11C9.5 11 12 13.5 12 20C12 13.5 14.5 11 21 11C14.5 11 12 8.5 12 2Z"/>
+                                        </svg>
+                                    </span>
+                                    <span>nadok</span>
+                                </h1>
+
+                                <!-- Tiga Garis Burst Biru Muda di Kanan Atas huruf 'k' -->
+                                <svg class="w-7 h-7 sm:w-9 sm:h-9 -mt-8 ml-1 text-sky-400" viewBox="0 0 40 40" fill="none">
+                                    <line x1="6" y1="18" x2="16" y2="6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                                    <line x1="12" y1="24" x2="28" y2="15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                                    <line x1="14" y1="31" x2="29" y2="29" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+
+                            <!-- Subjudul dengan garis horizontal kiri-kanan -->
+                            <div class="w-full flex items-center justify-center gap-3 mt-2.5">
+                                <span class="h-[2.5px] flex-1 max-w-[55px] sm:max-w-[75px] bg-sky-300 rounded-full"></span>
+                                <span class="text-xs sm:text-sm md:text-base font-extrabold tracking-[0.26em] text-moona-navy uppercase">
+                                    DOCUMENT SPECIALIST
+                                </span>
+                                <span class="h-[2.5px] flex-1 max-w-[55px] sm:max-w-[75px] bg-sky-300 rounded-full"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pill Badge Tagline: "✦ Spesialis Pembuatan Dokumen ✦" -->
+                    <div class="mt-4 inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#D9EEFF]/90 border border-sky-200/80 shadow-sm">
+                        <svg class="w-4 h-4 text-sky-500 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C12 8.5 9.5 11 3 11C9.5 11 12 13.5 12 20C12 13.5 14.5 11 21 11C14.5 11 12 8.5 12 2Z"/>
+                        </svg>
+                        <span class="text-sm sm:text-base font-bold text-moona-navy tracking-wide">
+                            Spesialis Pembuatan Dokumen
+                        </span>
+                        <svg class="w-4 h-4 text-sky-500 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C12 8.5 9.5 11 3 11C9.5 11 12 13.5 12 20C12 13.5 14.5 11 21 11C14.5 11 12 8.5 12 2Z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Quick Action Buttons di Hero -->
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <button onclick="navigateTo('pricelist')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-moona-navy hover:bg-moona-deep text-white font-bold text-sm sm:text-base shadow-card hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2.5">
+                            <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>Lihat Daftar Harga (Pricelist)</span>
+                        </button>
+                        <a href="https://wa.me/6283890492864?text=Halo%20Admin%20Moonadok,%20saya%20ingin%20konsultasi%20pembuatan%20dokumen." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-sky-50 text-moona-navy border border-sky-200 font-bold text-sm sm:text-base shadow-soft hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2.5">
+                            <svg class="w-5 h-5 text-emerald-500 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>Konsultasi via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. DESKRIPSI LAYANAN / PENGENALAN BRAND -->
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-card border border-sky-100/90 relative overflow-hidden">
+                    <!-- Aksen dekorasi lembut di pojok card -->
+                    <div class="absolute -right-12 -top-12 w-48 h-48 bg-sky-50 rounded-full pointer-events-none"></div>
+                    <div class="absolute -left-12 -bottom-12 w-40 h-40 bg-blue-50/70 rounded-full pointer-events-none"></div>
+
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Kolom Teks Pengenalan -->
+                        <div class="lg:col-span-8 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 text-sky-700 text-xs font-bold tracking-wider uppercase mb-3 border border-sky-100">
+                                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                                About Moonadok
+                            </div>
+                            <h2 class="font-brand font-extrabold text-2xl sm:text-3xl lg:text-4xl text-moona-navy mb-4">
+                                Welcome to Moonadok!
+                            </h2>
+                            <p class="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-6">
+                                Moonadok hadir sebagai solusi untuk membantu kebutuhan administrasi dan pembuatan berbagai jenis dokumen. Kami menyediakan layanan pembuatan dokumen dengan proses yang praktis, tampilan rapi, serta mengutamakan privasi dan kenyamanan pelanggan.
+                            </p>
+
+                            <!-- Quote / Tagline Pendukung -->
+                            <div class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#EBF5FF] to-[#F4F8FC] border-l-4 border-moona-navy">
+                                <svg class="w-5 h-5 text-moona-navy flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                <span class="font-bold text-moona-navy text-sm sm:text-base italic">
+                                    “Your Document, Our Priority.”
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Ilustrasi Administrasi & Keunggulan Ringkas -->
+                        <div class="lg:col-span-4 flex flex-col gap-3">
+                            <div class="p-4 rounded-2xl bg-[#F4F8FC] border border-sky-100/80 flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-white shadow-sm flex items-center justify-center text-sky-600 flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm text-moona-navy">Privasi Terjamin</h3>
+                                    <p class="text-xs text-slate-500">Kerahasiaan data pelanggan adalah prioritas utama kami.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#F4F8FC] border border-sky-100/80 flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-white shadow-sm flex items-center justify-center text-sky-600 flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm text-moona-navy">Rapi & Terstruktur</h3>
+                                    <p class="text-xs text-slate-500">Format dokumen presisi, bersih, dan siap digunakan.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#F4F8FC] border border-sky-100/80 flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-white shadow-sm flex items-center justify-center text-sky-600 flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm text-moona-navy">Proses Praktis</h3>
+                                    <p class="text-xs text-slate-500">Konsultasi mudah dan pengerjaan cepat via online.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. MENU UTAMA / NAVIGATION LIST (3 Card Besar Interaktif) -->
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="text-center mb-8 sm:mb-10">
+                    <span class="text-xs font-extrabold tracking-[0.2em] text-sky-600 uppercase">Layanan & Informasi</span>
+                    <h2 class="font-brand font-extrabold text-2xl sm:text-3xl text-moona-navy mt-1">
+                        Menu Utama Moonadok
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1.5">Pilih menu di bawah untuk melihat daftar harga, portofolio, atau konsultasi langsung.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- MENU 1 — PRICELIST -->
+                    <div onclick="navigateTo('pricelist')" role="button" tabindex="0" onkeydown="if(event.key==='Enter') navigateTo('pricelist')" class="group cursor-pointer bg-white rounded-3xl p-7 shadow-soft hover:shadow-card border border-sky-100 hover:border-sky-300 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D9EEFF] to-[#EBF5FF] text-moona-navy flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-moona-navy group-hover:text-white transition-all duration-300 shadow-sm">
+                                <!-- Ikon Document / Price Tag -->
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-brand font-extrabold text-xl text-moona-navy group-hover:text-sky-600 transition-colors">
+                                    Pricelist
+                                </h3>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">2026</span>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Lihat daftar harga dan pilihan layanan Moonadok.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-moona-navy group-hover:text-sky-600">
+                            <span>Buka Daftar Harga</span>
+                            <span class="w-8 h-8 rounded-full bg-sky-50 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center transition-colors">
+                                →
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- MENU 2 — TESTIMONY & PORTOFOLIO -->
+                    <a href="https://drive.google.com/drive/folders/1b3T5Jf1JtylwHBL7bJA46s2UdXyfHANN" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-3xl p-7 shadow-soft hover:shadow-card border border-sky-100 hover:border-sky-300 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D9EEFF] to-[#EBF5FF] text-moona-navy flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-moona-navy group-hover:text-white transition-all duration-300 shadow-sm">
+                                <!-- Ikon Folder Arsip / Gallery -->
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-brand font-extrabold text-xl text-moona-navy group-hover:text-sky-600 transition-colors">
+                                    Testimony & Portofolio
+                                </h3>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Lihat dokumentasi hasil pekerjaan dan testimoni pelanggan Moonadok.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-moona-navy group-hover:text-sky-600">
+                            <span>Buka Google Drive</span>
+                            <span class="w-8 h-8 rounded-full bg-sky-50 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center transition-colors">
+                                ↗
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- MENU 3 — CONTACT ORDER -->
+                    <div class="group bg-gradient-to-b from-white to-[#F0F7FF] rounded-3xl p-7 shadow-soft hover:shadow-card border border-sky-200/90 hover:border-sky-400 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                                <!-- Ikon WhatsApp -->
+                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-brand font-extrabold text-xl text-moona-navy mb-2">
+                                Contact Order
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Hubungi admin untuk konsultasi dan pemesanan layanan.
+                            </p>
+                        </div>
+
+                        <a href="https://wa.me/6283890492864?text=Halo%20Admin%20Moonadok,%20saya%20ingin%20konsultasi%20dan%20memesan%20layanan%20dokumen." target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-moona-navy hover:bg-emerald-600 text-white font-bold text-sm text-center shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>Order via WhatsApp</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================ -->
+        <!-- VIEW 2: HALAMAN KHUSUS PRICELIST 2026 (Referensi Gambar 2)   -->
+        <!-- ============================================================ -->
+        <section id="view-pricelist" class="page-view hidden pb-16">
+            
+            <!-- Top Bar Navigasi Kembali -->
+            <div class="bg-white/70 border-b border-sky-100">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+                    <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-moona-navy font-bold text-xs sm:text-sm transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        <span>Kembali ke Halaman Utama</span>
+                    </button>
+                    <span class="text-xs font-semibold text-slate-400 hidden sm:inline">Klik item harga untuk pesan langsung</span>
+                </div>
+            </div>
+
+            <!-- Lembar Utama Pricelist (Desain & Layout Mengikuti Gambar Referensi 2) -->
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+                <div class="bg-gradient-to-b from-[#FFFFFF] via-[#F9FCFF] to-[#EEF5FC] rounded-[28px] shadow-card border border-sky-100/90 overflow-hidden relative">
+                    
+                    <!-- Garis Aksen Dekorasi Atas -->
+                    <div class="h-2 w-full bg-gradient-to-r from-moona-navy via-sky-400 to-moona-gold"></div>
+
+                    <div class="p-5 sm:p-8 lg:p-11">
+                        
+                        <!-- HEADER HALAMAN PRICELIST (Sesuai Referensi 2) -->
+                        <div class="relative text-center mb-8 sm:mb-10">
+                            
+                            <!-- Mini Brand Logo di Atas Judul Pricelist -->
+                            <div class="inline-flex items-center justify-center gap-2 mb-3">
+                                <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none">
+                                    <path d="M36 8C20.536 8 8 20.536 8 36C8 51.464 20.536 64 36 64C43.5 64 50.3 61.05 55.3 56.25C49.5 58.6 42.8 59.1 36.3 57.1C23.5 53.2 16.3 39.6 20.2 26.8C22.8 18.2 29.7 12.1 38 10.2C37.3 9.4 36.7 8.7 36 8Z" fill="#48B2F8"/>
+                                    <rect x="27" y="18" width="22" height="28" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+                                    <path d="M32 26L34.5 28.5L39 23.5" stroke="#38A3F1" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M32 34L34.5 36.5L39 31.5" stroke="#38A3F1" stroke-width="2.2" stroke-linecap="round"/>
+                                </svg>
+                                <div class="text-left">
+                                    <span class="font-brand font-black text-xl sm:text-2xl text-moona-navy block leading-none">moonadok</span>
+                                    <span class="text-[8px] font-extrabold tracking-[0.22em] text-slate-500 uppercase block mt-0.5">DOCUMENT SPECIALIST</span>
+                                </div>
+                            </div>
+
+                            <!-- Baris Judul + Ilustrasi Dokumen Stempel (Kiri) & Clipboard (Kanan) -->
+                            <div class="flex items-center justify-between gap-2 sm:gap-4 max-w-2xl mx-auto">
+                                <!-- Ilustrasi Dokumen Berstempel Emas (Kiri) -->
+                                <div class="hidden sm:block w-16 md:w-20 flex-shrink-0">
+                                    <svg viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="10" y="12" width="54" height="72" rx="6" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+                                        <path d="M16 6H54L66 18V76C66 78.2091 64.2091 80 62 80H16C13.7909 80 12 78.2091 12 76V10C12 7.79086 13.7909 6 16 6Z" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+                                        <path d="M54 6V18H66" stroke="#334155" stroke-width="2"/>
+                                        <line x1="22" y1="26" x2="48" y2="26" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="22" y1="34" x2="56" y2="34" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="22" y1="42" x2="56" y2="42" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="22" y1="50" x2="44" y2="50" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                        <!-- Stempel Cap Bulat -->
+                                        <circle cx="52" cy="64" r="8" fill="#E6D5B8" stroke="#92744B" stroke-width="1.8"/>
+                                        <circle cx="52" cy="64" r="4.5" stroke="#92744B" stroke-width="1.2"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Judul Besar Pricelist -->
+                                <div class="flex-1">
+                                    <h1 class="font-brand font-black text-2xl sm:text-4xl md:text-[40px] text-moona-navy tracking-tight leading-[1.12] uppercase">
+                                        DOCUMENT SERVICE<br>PRICE LIST 2026
+                                    </h1>
+                                    <p class="mt-2 font-bold text-sm sm:text-base text-slate-700">
+                                        “Your Document, Our Priority.”
+                                    </p>
+                                </div>
+
+                                <!-- Ilustrasi Clipboard Miring (Kanan) -->
+                                <div class="hidden sm:block w-16 md:w-20 flex-shrink-0">
+                                    <svg viewBox="0 0 84 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <g transform="rotate(11 42 48)">
+                                            <rect x="14" y="12" width="56" height="74" rx="7" fill="#D6C7B2" stroke="#334155" stroke-width="2"/>
+                                            <rect x="20" y="18" width="44" height="62" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+                                            <rect x="30" y="7" width="24" height="10" rx="3" fill="#E2E8F0" stroke="#334155" stroke-width="1.8"/>
+                                            <rect x="25" y="25" width="10" height="10" rx="2" fill="#E6D5B8" stroke="#64748B" stroke-width="1.2"/>
+                                            <line x1="39" y1="27" x2="58" y2="27" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                            <line x1="39" y1="33" x2="54" y2="33" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                            <line x1="25" y1="44" x2="58" y2="44" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                            <line x1="25" y1="52" x2="58" y2="52" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                            <line x1="25" y1="60" x2="50" y2="60" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== 1. SURAT SAKIT ==================== -->
+                        <div class="mb-8">
+                            <div class="flex items-center justify-between mb-3">
+                                <h2 class="font-brand font-black text-lg sm:text-xl text-moona-navy tracking-wide uppercase">
+                                    1. SURAT SAKIT
+                                </h2>
+                                <span class="text-[11px] font-semibold text-sky-700 bg-sky-100/80 px-2.5 py-0.5 rounded-full">
+                                    Pilih kategori & faskes
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                
+                                <!-- KOLOM KIRI: NO REQUEST -->
+                                <div class="rounded-2xl overflow-hidden bg-[#E3ECF3] border border-slate-300/70 shadow-sm flex flex-col">
+                                    <!-- Header Dark Navy -->
+                                    <div class="bg-moona-navy text-white text-center py-2.5 px-4 font-brand font-extrabold text-base sm:text-lg tracking-wider uppercase">
+                                        NO REQUEST
+                                    </div>
+                                    
+                                    <div class="p-4 sm:p-5 space-y-5 flex-1">
+                                        
+                                        <!-- Sub-kategori: SOFT FILE -->
+                                        <div class="flex items-start gap-3.5">
+                                            <div class="w-10 h-11 rounded-lg bg-white/90 border border-slate-300 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-2xs">
+                                                <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide mb-1.5">SOFT FILE</h3>
+                                                <ul class="space-y-1 text-xs sm:text-sm">
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Soft File Puskesmas - Rp15.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp15.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Soft File Klinik - Rp20.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp20.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Soft File Rumah Sakit - Rp25.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp25.000</span>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sub-kategori: FOTO PRINT -->
+                                        <div class="flex items-start gap-3.5">
+                                            <div class="w-10 h-11 rounded-lg bg-white/90 border border-slate-300 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-2xs">
+                                                <svg class="w-6 h-6 text-amber-700/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide mb-1.5">FOTO PRINT</h3>
+                                                <ul class="space-y-1 text-xs sm:text-sm">
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Foto Print Puskesmas - Rp20.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp20.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Foto Print Klinik - Rp25.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp25.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Foto Print Rumah Sakit - Rp30.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp30.000</span>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sub-kategori: SOFT FILE + FOTO PRINT -->
+                                        <div class="flex items-start gap-3.5">
+                                            <div class="w-10 h-11 rounded-lg bg-[#E9DAC1] border border-amber-700/30 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-2xs">
+                                                <svg class="w-6 h-6 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide mb-1.5">SOFT FILE + FOTO PRINT</h3>
+                                                <ul class="space-y-1 text-xs sm:text-sm">
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Soft File + Foto Print Puskesmas - Rp25.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp25.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Soft File + Foto Print Klinik - Rp30.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp30.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (No Request) - Soft File + Foto Print Rumah Sakit - Rp35.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp35.000</span>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- KOLOM KANAN: WITH REQUEST -->
+                                <div class="rounded-2xl overflow-hidden bg-[#E3ECF3] border border-slate-300/70 shadow-sm flex flex-col relative">
+                                    <!-- Header Dark Navy -->
+                                    <div class="bg-moona-navy text-white text-center py-2.5 px-4 font-brand font-extrabold text-base sm:text-lg tracking-wider uppercase">
+                                        WITH REQUEST
+                                    </div>
+                                    
+                                    <div class="p-4 sm:p-5 space-y-5 flex-1">
+                                        
+                                        <!-- Sub-kategori: SOFT FILE -->
+                                        <div class="flex items-start gap-3.5">
+                                            <div class="w-10 h-11 rounded-lg bg-white/90 border border-slate-300 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-2xs">
+                                                <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide mb-1.5">SOFT FILE</h3>
+                                                <ul class="space-y-1 text-xs sm:text-sm">
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Soft File Puskesmas - Rp20.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp20.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Soft File Klinik - Rp25.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp25.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Soft File Rumah Sakit - Rp30.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp30.000</span>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sub-kategori: FOTO PRINT -->
+                                        <div class="flex items-start gap-3.5">
+                                            <div class="w-10 h-11 rounded-lg bg-white/90 border border-slate-300 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-2xs">
+                                                <svg class="w-6 h-6 text-amber-700/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide mb-1.5">FOTO PRINT</h3>
+                                                <ul class="space-y-1 text-xs sm:text-sm">
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Foto Print Puskesmas - Rp25.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp25.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Foto Print Klinik - Rp30.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp30.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Foto Print Rumah Sakit - Rp35.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp35.000</span>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sub-kategori: SOFT FILE + FOTO PRINT -->
+                                        <div class="flex items-start gap-3.5">
+                                            <div class="w-10 h-11 rounded-lg bg-[#E9DAC1] border border-amber-700/30 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-2xs">
+                                                <svg class="w-6 h-6 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                                            </div>
+                                            <div class="flex-1">
+                                                <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide mb-1.5">SOFT FILE + FOTO PRINT</h3>
+                                                <ul class="space-y-1 text-xs sm:text-sm">
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Soft File + Foto Print Puskesmas - Rp30.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp30.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Soft File + Foto Print Klinik - Rp35.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp35.000</span>
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button onclick="orderItem('Surat Sakit (With Request) - Soft File + Foto Print Rumah Sakit - Rp40.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                            <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                            <span class="price-leader"></span>
+                                                            <span class="font-extrabold text-moona-navy">Rp40.000</span>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- ==================== 2. SURAT SEHAT ==================== -->
+                        <div class="mb-7">
+                            <div class="flex items-center justify-between mb-3">
+                                <h2 class="font-brand font-black text-lg sm:text-xl text-moona-navy tracking-wide uppercase">
+                                    2. SURAT SEHAT
+                                </h2>
+                            </div>
+
+                            <div class="rounded-2xl bg-[#E3ECF3] border border-slate-300/70 p-4 sm:p-6 shadow-sm">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-5 md:divide-x md:divide-slate-300/80">
+                                    
+                                    <!-- Kolom 1: SOFT FILE -->
+                                    <div>
+                                        <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide mb-2">SOFT FILE</h3>
+                                        <ul class="space-y-1.5 text-xs sm:text-sm">
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Soft File Puskesmas - Rp24.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp24.000</span>
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Soft File Klinik - Rp34.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp34.000</span>
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Soft File Rumah Sakit - Rp44.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp44.000</span>
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Kolom 2: FOTO PRINT -->
+                                    <div class="md:pl-5">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide">FOTO PRINT</h3>
+                                            <span class="w-6 h-6 rounded bg-white/90 border border-slate-300 flex items-center justify-center text-amber-700/80">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                            </span>
+                                        </div>
+                                        <ul class="space-y-1.5 text-xs sm:text-sm">
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Foto Print Puskesmas - Rp30.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp30.000</span>
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Foto Print Klinik - Rp39.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp39.000</span>
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Foto Print Rumah Sakit - Rp44.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp44.000</span>
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Kolom 3: SOFT FILE + FOTO PRINT -->
+                                    <div class="md:pl-5">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h3 class="font-extrabold text-xs sm:text-sm text-moona-navy uppercase tracking-wide">SOFT FILE + FOTO PRINT</h3>
+                                            <span class="w-6 h-6 rounded bg-[#E9DAC1] border border-amber-700/30 flex items-center justify-center text-amber-800">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                                            </span>
+                                        </div>
+                                        <ul class="space-y-1.5 text-xs sm:text-sm">
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Soft File + Foto Print Puskesmas - Rp34.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Puskesmas</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp34.000</span>
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Soft File + Foto Print Klinik - Rp44.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Klinik</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp44.000</span>
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button onclick="orderItem('Surat Sehat - Soft File + Foto Print Rumah Sakit - Rp49.000')" class="w-full flex items-center hover:text-sky-700 transition group py-0.5">
+                                                    <span class="font-medium text-slate-800 group-hover:underline">Rumah Sakit</span>
+                                                    <span class="price-leader"></span>
+                                                    <span class="font-extrabold text-moona-navy">Rp49.000</span>
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== 3. SURAT IZIN & 4. DOKUMEN LAINNYA ==================== -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-9">
+                            
+                            <!-- Card 3: SURAT IZIN -->
+                            <div onclick="orderItem('3. Surat Izin (All Types) - Rp24.000')" role="button" tabindex="0" class="cursor-pointer group bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-soft hover:border-sky-300 hover:shadow-md transition-all flex items-center justify-between gap-4">
+                                <div class="flex-1">
+                                    <h2 class="font-brand font-black text-lg sm:text-xl text-moona-navy uppercase mb-2 group-hover:text-sky-600 transition-colors">
+                                        3. SURAT IZIN
+                                    </h2>
+                                    <div class="flex items-center text-sm sm:text-base">
+                                        <span class="font-semibold text-slate-800">All Types</span>
+                                        <span class="price-leader"></span>
+                                        <span class="font-black text-moona-navy text-base sm:text-lg">Rp24.000</span>
+                                    </div>
+                                </div>
+                                <!-- Ilustrasi Folder Dokumen Putih -->
+                                <div class="w-14 h-14 rounded-xl bg-[#F4F8FC] border border-sky-100 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                                    <svg class="w-8 h-8 text-moona-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 13h8m-8 3h5"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: DOKUMEN LAINNYA -->
+                            <div onclick="orderItem('4. Dokumen Lainnya (Starting from Rp15.000)')" role="button" tabindex="0" class="cursor-pointer group bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-soft hover:border-sky-300 hover:shadow-md transition-all flex items-center justify-between gap-4">
+                                <div class="flex-1">
+                                    <h2 class="font-brand font-black text-lg sm:text-xl text-moona-navy uppercase mb-1.5 group-hover:text-sky-600 transition-colors">
+                                        4. DOKUMEN LAINNYA
+                                    </h2>
+                                    <p class="font-bold text-sm sm:text-base text-moona-navy">
+                                        Starting from <span class="font-black">Rp15.000</span>
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-snug">
+                                        Harga menyesuaikan tingkat kesulitan dan jenis dokumen.
+                                    </p>
+                                </div>
+                                <!-- Ilustrasi Clipboard -->
+                                <div class="w-14 h-14 rounded-xl bg-[#F8F4EC] border border-amber-200/70 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                                    <svg class="w-8 h-8 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- ==================== INFORMATION & NOTES ==================== -->
+                        <div class="pt-2">
+                            <!-- Garis Pembatas Navy & Gold seperti Referensi 2 -->
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="w-12 h-1.5 bg-moona-navy rounded-full"></span>
+                                <h2 class="font-brand font-black text-base sm:text-lg text-moona-navy tracking-wide uppercase">
+                                    INFORMATION & NOTES
+                                </h2>
+                                <span class="flex-1 h-1 bg-moona-gold/70 rounded-full"></span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-xs sm:text-sm text-slate-700 font-medium bg-white/75 rounded-2xl p-4 sm:p-5 border border-sky-100">
+                                <ul class="space-y-2.5">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-moona-navy mt-2 flex-shrink-0"></span>
+                                        <span>Tidak tersedia pengiriman dokumen fisik.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-moona-navy mt-2 flex-shrink-0"></span>
+                                        <span>Kerahasiaan data pelanggan menjadi prioritas.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-moona-navy mt-2 flex-shrink-0"></span>
+                                        <span>Konsultasikan kebutuhan dokumen terlebih dahulu.</span>
+                                    </li>
+                                </ul>
+                                <ul class="space-y-2.5">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-moona-navy mt-2 flex-shrink-0"></span>
+                                        <span>Free request cap basah.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-moona-navy mt-2 flex-shrink-0"></span>
+                                        <span>Perbedaan No Request dan With Request mengikuti ketentuan layanan yang tersedia (pada No Request tidak dapat memilih faskes klinik/RS/puskesmas tertentu, sedangkan With Request dapat memilih faskes sesuai permintaan).</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- CTA Pemesanan & Tombol Kembali -->
+                        <div class="mt-8 pt-6 border-t border-sky-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <button onclick="navigateTo('home')" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-moona-navy font-bold text-sm transition flex items-center justify-center gap-2">
+                                <span>← Kembali ke Halaman Utama</span>
+                            </button>
+                            <a href="https://wa.me/6283890492864?text=Halo%20Admin%20Moonadok,%20saya%20sudah%20melihat%20Pricelist%202026%20dan%20ingin%20melakukan%20pemesanan." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-moona-navy to-moona-deep hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-sm shadow-card transition-all flex items-center justify-center gap-2.5">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                                <span>Konsultasi & Order via WhatsApp</span>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- Garis Bawah Navy & Gold persis seperti Referensi 2 -->
+                    <div class="flex h-2.5 w-full">
+                        <div class="w-1/3 bg-moona-navy"></div>
+                        <div class="w-1/3 bg-transparent"></div>
+                        <div class="w-1/3 bg-moona-gold"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER WEBSITE ==================== -->
+    <footer class="bg-moona-navy text-white border-t border-sky-900/50 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+                
+                <!-- Kolom 1: Identitas Brand -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
+                                <path d="M36 8C20.536 8 8 20.536 8 36C8 51.464 20.536 64 36 64C43.5 64 50.3 61.05 55.3 56.25C49.5 58.6 42.8 59.1 36.3 57.1C23.5 53.2 16.3 39.6 20.2 26.8C22.8 18.2 29.7 12.1 38 10.2C37.3 9.4 36.7 8.7 36 8Z" fill="#7DD3FC"/>
+                                <rect x="27" y="18" width="22" height="28" rx="4" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-brand font-black text-xl tracking-wide text-white block leading-none">MOONADOK</span>
+                            <span class="text-[11px] font-semibold tracking-[0.2em] text-sky-300 uppercase block mt-1">Document Specialist</span>
+                        </div>
+                    </div>
+                    <p class="text-sky-100/90 font-semibold italic text-sm mt-3">
+                        “Your Document, Our Priority.”
+                    </p>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-sm leading-relaxed">
+                        Layanan pembuatan dan pengurusan dokumen dengan proses praktis, tampilan rapi, serta menjaga kerahasiaan data pelanggan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Quick Links -->
+                <div class="md:col-span-3">
+                    <h4 class="font-brand font-extrabold text-sm tracking-wider uppercase text-sky-300 mb-4">
+                        Quick Links
+                    </h4>
+                    <ul class="space-y-2.5 text-sm text-slate-200">
+                        <li>
+                            <button onclick="navigateTo('home')" class="hover:text-sky-300 transition flex items-center gap-2">
+                                <span class="text-sky-400">›</span> Home
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="navigateTo('pricelist')" class="hover:text-sky-300 transition flex items-center gap-2">
+                                <span class="text-sky-400">›</span> Pricelist
+                            </button>
+                        </li>
+                        <li>
+                            <a href="https://drive.google.com/drive/folders/1b3T5Jf1JtylwHBL7bJA46s2UdXyfHANN" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition flex items-center gap-2">
+                                <span class="text-sky-400">›</span> Testimony & Portofolio
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/6283890492864" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition flex items-center gap-2">
+                                <span class="text-sky-400">›</span> Contact Order
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Contact -->
+                <div class="md:col-span-4">
+                    <h4 class="font-brand font-extrabold text-sm tracking-wider uppercase text-sky-300 mb-4">
+                        Contact
+                    </h4>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <p class="text-xs text-slate-300 mb-1">Konsultasi & Pemesanan Resmi:</p>
+                        <a href="https://wa.me/6283890492864" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-base font-bold text-white hover:text-emerald-300 transition mt-1">
+                            <span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            </span>
+                            <span>WhatsApp: 0838-9049-2864</span>
+                        </a>
+                        <p class="text-[11px] text-slate-400 mt-2">Domain resmi: moonadok.com</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <p>© 2026 Moonadok. All Rights Reserved.</p>
+                <p class="text-slate-400/80">moonadok.com — Document Specialist</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/6283890492864?text=Halo%20Admin%20Moonadok,%20saya%20ingin%20bertanya%20mengenai%20layanan%20pembuatan%20dokumen." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Moonadok" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white pl-4 pr-4 sm:pr-5 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span class="hidden sm:inline text-xs font-bold tracking-wide">Chat Admin</span>
+    </a>
+
+    <!-- ==================== JAVASCRIPT NAVIGATION & INTERACTION ==================== -->
+    <script>
+        /**
+         * Navigasi mulus antara halaman 'home' dan 'pricelist'
+         * beserta sinkronisasi state tombol navbar dan URL hash.
+         */
+        function navigateTo(page, updateHash = true) {
+            const viewHome = document.getElementById('view-home');
+            const viewPricelist = document.getElementById('view-pricelist');
+            const navHome = document.getElementById('nav-home');
+            const navPricelist = document.getElementById('nav-pricelist');
+            const mobilePill = document.getElementById('mobile-pill-pricelist');
+
+            if (page === 'pricelist') {
+                viewHome.classList.add('hidden');
+                viewPricelist.classList.remove('hidden');
+
+                // Update active styling di navbar desktop
+                if (navHome && navPricelist) {
+                    navHome.classList.remove('bg-sky-50', 'text-moona-navy');
+                    navHome.classList.add('text-slate-600');
+                    navPricelist.classList.add('bg-sky-50', 'text-moona-navy');
+                    navPricelist.classList.remove('text-slate-600');
+                }
+
+                // Update mobile pill button menjadi tombol Home
+                if (mobilePill) {
+                    mobilePill.textContent = '← Home';
+                    mobilePill.setAttribute('onclick', "navigateTo('home')");
+                }
+
+                if (updateHash) {
+                    history.pushState({ page: 'pricelist' }, '', '#pricelist');
+                }
+            } else {
+                viewPricelist.classList.add('hidden');
+                viewHome.classList.remove('hidden');
+
+                // Update active styling di navbar desktop
+                if (navHome && navPricelist) {
+                    navPricelist.classList.remove('bg-sky-50', 'text-moona-navy');
+                    navPricelist.classList.add('text-slate-600');
+                    navHome.classList.add('bg-sky-50', 'text-moona-navy');
+                    navHome.classList.remove('text-slate-600');
+                }
+
+                // Update mobile pill button kembali ke Pricelist
+                if (mobilePill) {
+                    mobilePill.textContent = 'Pricelist';
+                    mobilePill.setAttribute('onclick', "navigateTo('pricelist')");
+                }
+
+                if (updateHash) {
+                    history.pushState({ page: 'home' }, '', window.location.pathname);
+                }
+            }
+
+            // Scroll halus ke atas setiap berpindah halaman
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Toggle menu dropdown untuk layar smartphone
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconHam = document.getElementById('icon-hamburger');
+            const iconClose = document.getElementById('icon-close');
+
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                iconHam.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                iconHam.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Membuka WhatsApp dengan template pesan layanan yang dipilih dari Pricelist
+         */
+        function orderItem(serviceName) {
+            const phone = '6283890492864';
+            const message = `Halo Admin Moonadok, saya ingin konsultasi dan memesan layanan:\n*${serviceName}*\n\nMohon info langkah selanjutnya. Terima kasih.`;
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Menangani tombol Back/Forward browser & direct link #pricelist
+        window.addEventListener('popstate', () => {
+            if (window.location.hash === '#pricelist') {
+                navigateTo('pricelist', false);
+            } else {
+                navigateTo('home', false);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash === '#pricelist') {
+                navigateTo('pricelist', false);
+            }
+        });
+    </script>
+</body>
+</html>
